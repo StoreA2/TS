@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TwentySaven | Fivem RP</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --accent:#107FE1;--accent2:#0d6bbf;--accent-glow:rgba(16,127,225,.5);--accent-dim:rgba(16,127,225,.13);
+  --dark:#080a0e;--dark2:#0c0f15;--card:#101520;--card2:#0e1219;
+  --border:rgba(16,127,225,.2);--border2:rgba(255,255,255,.07);
+  --text:#e8edf5;--muted:#6b7a8d;--green:#22c55e;--red:#ef4444;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--dark);color:var(--text);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#080a0e}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+button{font-family:'Cairo',sans-serif;cursor:pointer}
+input,select,textarea{font-family:'Cairo',sans-serif}
+
+/* ══ PAGES ══ */
+.page{display:none}
+.page.active{display:block}
+
+
+/* ══ NAV ══ */
+#mainNav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2.5rem;height:58px;
+  background:rgba(8,10,14,.96);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border2);
+}
+.nav-logo{display:flex;align-items:center;gap:.6rem;cursor:pointer}
+.logo-box{
+  width:36px;height:36px;background:var(--accent);border-radius:7px;
+  display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:900;color:#fff;
+  box-shadow:0 0 14px var(--accent-glow);font-family:'Tajawal',sans-serif;
+}
+.nav-logo-txt{font-family:'Tajawal',sans-serif;font-weight:900;font-size:1.15rem;color:#fff}
+.nav-links{display:flex;align-items:center;gap:1.8rem;font-size:.875rem}
+.nav-links a{color:var(--muted);font-weight:600;cursor:pointer;transition:color .2s;border:none;background:none;font-family:'Cairo',sans-serif;font-size:.875rem}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-right{display:flex;align-items:center;gap:.8rem}
+.nav-ico{background:none;border:none;color:var(--muted);padding:.4rem;display:flex;transition:color .2s;border-radius:6px}
+.nav-ico:hover{color:#fff}
+.btn-store{
+  display:flex;align-items:center;gap:.4rem;
+  background:var(--accent);color:#fff;border:none;
+  padding:.42rem 1rem;border-radius:8px;font-size:.83rem;font-weight:700;
+  transition:all .2s;box-shadow:0 0 14px var(--accent-glow);
+}
+.btn-store:hover{background:var(--accent2)}
+.user-menu-btn{
+  display:flex;align-items:center;gap:.5rem;
+  background:var(--card);border:1px solid var(--border2);
+  color:var(--text);padding:.38rem .9rem;border-radius:8px;font-size:.82rem;font-weight:600;
+  transition:all .2s;
+}
+.user-menu-btn:hover{border-color:var(--accent);color:#fff}
+.user-av{width:24px;height:24px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:900;color:#fff}
+
+/* ══ HERO ══ */
+#heroSec{
+  position:relative;height:100vh;min-height:640px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    linear-gradient(to bottom,rgba(8,10,14,.6) 0%,rgba(8,10,14,.15) 40%,rgba(8,10,14,.82) 75%,var(--dark) 100%),
+    linear-gradient(135deg,#080e18 0%,#0a1525 30%,#061020 70%,#080a0e 100%);
+}
+.hero-bg::before{
+  content:'';position:absolute;inset:0;
+  background:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><rect width="60" height="60" fill="none"/><path d="M0 60L60 0M-10 10L10-10M50 70L70 50" stroke="rgba(16,127,225,0.04)" stroke-width="1"/></svg>') repeat;
+}
+.hero-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(16,127,225,.1) 0%,transparent 60%)}
+.hero-content{position:relative;z-index:1;text-align:center;max-width:820px;padding:0 1.5rem}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(16,127,225,.1);border:1px solid rgba(16,127,225,.3);
+  padding:.38rem 1rem;border-radius:50px;font-size:.8rem;color:var(--accent);font-weight:600;margin-bottom:1.7rem;
+}
+.hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:blink 1.5s infinite}
+.hero-title{font-family:'Tajawal',sans-serif;font-size:clamp(3.5rem,9vw,7rem);font-weight:900;line-height:1.05;margin-bottom:1.2rem}
+.hero-title .l1{color:#fff;display:block}
+.hero-title .l2{color:var(--accent);display:block;text-shadow:0 0 40px var(--accent-glow)}
+.hero-desc{font-size:.98rem;color:rgba(232,237,245,.72);max-width:540px;margin:0 auto 2rem;line-height:1.8}
+.hero-btns{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+.btn-prim{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:#fff;padding:.72rem 1.7rem;border-radius:9px;font-weight:700;font-size:.93rem;transition:all .2s;box-shadow:0 0 20px var(--accent-glow);border:none}
+.btn-prim:hover{background:var(--accent2);transform:translateY(-2px)}
+.btn-sec{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.07);color:#fff;padding:.72rem 1.7rem;border-radius:9px;font-weight:700;font-size:.93rem;border:1px solid rgba(255,255,255,.12);transition:all .2s}
+.btn-sec:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.hero-socs{display:flex;justify-content:center;gap:.7rem}
+.soc-ic{width:37px;height:37px;border-radius:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all .2s;font-size:.85rem}
+.soc-ic:hover{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}
+
+/* ══ STATS BAR ══ */
+#statsBar{padding:1.3rem 2.5rem;background:var(--dark2);border-top:1px solid var(--border2);border-bottom:1px solid var(--border2)}
+.stats-row{display:flex;justify-content:center;align-items:center;gap:3.5rem;flex-wrap:wrap}
+.st-item .n{font-family:'Tajawal',sans-serif;font-size:1.7rem;font-weight:900;color:var(--accent);text-align:center}
+.st-item .l{font-size:.77rem;color:var(--muted);text-align:center;margin-top:.12rem}
+
+/* ══ SECTIONS ══ */
+.sec{padding:5rem 2.5rem}
+.sec-hdr{text-align:center;margin-bottom:2.8rem}
+.sec-hdr h2{font-family:'Tajawal',sans-serif;font-size:clamp(1.8rem,4vw,2.7rem);font-weight:900;color:#fff;margin-bottom:.45rem}
+.sec-hdr p{color:var(--muted);font-size:.9rem}
+
+/* ══ SERVER ══ */
+.server-wrap{max-width:350px;margin:0 auto}
+.sv-card{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--border2);transition:all .3s}
+.sv-card:hover{transform:translateY(-5px);border-color:var(--accent)}
+.sv-img{width:100%;height:210px;background:linear-gradient(135deg,#0d1825,#162d4a);overflow:hidden}
+.sv-img img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.sv-body{padding:1.3rem}
+.sv-body h3{font-family:'Tajawal',sans-serif;font-weight:900;font-size:1.1rem;color:#fff;margin-bottom:.45rem}
+.sv-body p{font-size:.83rem;color:var(--muted);line-height:1.7;margin-bottom:1.1rem}
+.btn-full{display:block;width:100%;text-align:center;background:var(--accent);color:#fff;padding:.65rem;border-radius:8px;font-weight:700;font-size:.88rem;transition:background .2s;border:none}
+.btn-full:hover{background:var(--accent2)}
+
+/* ══ EVENTS ══ */
+.ftabs{display:flex;justify-content:center;gap:.45rem;flex-wrap:wrap;margin-bottom:2.3rem}
+.ftab{padding:.4rem .95rem;border-radius:7px;font-size:.8rem;font-weight:600;cursor:pointer;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--muted);transition:all .2s}
+.ftab:hover{border-color:var(--accent);color:#fff}
+.ftab.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 12px var(--accent-glow)}
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:1.3rem;max-width:1200px;margin:0 auto}
+.ev-card{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--border2);cursor:pointer;transition:all .25s}
+.ev-card:hover{transform:translateY(-4px);border-color:rgba(16,127,225,.4)}
+.ev-img{width:100%;height:155px;background:linear-gradient(135deg,#0a1520,#162540);position:relative;overflow:hidden}
+.ev-img img{width:100%;height:100%;object-fit:cover;opacity:.7}
+.ev-tag{position:absolute;top:.6rem;right:.6rem;padding:.2rem .6rem;border-radius:4px;font-size:.68rem;font-weight:700;color:#fff}
+.tag-b{background:var(--accent)}.tag-r{background:#e11b1b}.tag-g{background:#22c55e}
+.ev-body{padding:1.05rem}
+.ev-body h3{font-family:'Tajawal',sans-serif;font-weight:900;font-size:.95rem;color:#fff;margin-bottom:.18rem}
+.ev-date{font-size:.74rem;color:var(--muted);margin-bottom:.55rem}
+.ev-desc{font-size:.79rem;color:var(--muted);line-height:1.6;margin-bottom:.8rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ev-stats{display:flex;gap:1.3rem}
+.ev-st .n{font-family:'Tajawal',sans-serif;font-size:1rem;font-weight:900;color:var(--accent)}
+.ev-st .l{font-size:.68rem;color:var(--muted)}
+.pgn{display:flex;justify-content:center;align-items:center;gap:.6rem;margin-top:2.3rem}
+.pg-b{width:34px;height:34px;border-radius:6px;border:1px solid var(--border2);background:var(--card);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.82rem;transition:all .2s}
+.pg-b:hover{border-color:var(--accent);color:var(--accent)}
+.pg-info{font-size:.82rem;color:var(--muted)}
+
+/* ══ CREATORS ══ */
+.sec-lbl{display:flex;align-items:center;gap:.45rem;justify-content:flex-end;margin-bottom:1.3rem;font-weight:700;color:#fff;font-size:.95rem}
+.cr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem;max-width:1200px;margin:0 auto}
+.cr-card{background:var(--card);border-radius:13px;overflow:hidden;border:1px solid var(--border2);cursor:pointer;transition:all .25s}
+.cr-card:hover{border-color:rgba(16,127,225,.5);transform:translateY(-3px)}
+.cr-ban{width:100%;height:120px;position:relative;display:flex;align-items:center;justify-content:center;font-size:2.3rem;overflow:hidden}
+.feat-b{position:absolute;bottom:.5rem;right:.5rem;background:rgba(0,0,0,.75);border:1px solid rgba(255,255,255,.13);padding:.15rem .55rem;border-radius:4px;font-size:.67rem;font-weight:700;color:#fff}
+.cr-info{padding:.8rem .95rem;display:flex;align-items:center;justify-content:space-between}
+.cr-name{font-family:'Tajawal',sans-serif;font-weight:900;font-size:.92rem;color:#fff;display:flex;align-items:center;gap:.35rem}
+.cr-plat{font-size:.72rem;color:var(--muted);margin-top:.08rem}
+.pi{width:19px;height:19px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:900}
+.pi-k{background:#53fc18;color:#000}.pi-yt{background:#ff0000;color:#fff}
+
+/* ══ STREAMS ══ */
+.sm-row{display:flex;justify-content:center;gap:1.1rem;margin-bottom:2.3rem;flex-wrap:wrap}
+.sm-c{background:var(--card);border:1px solid var(--border2);border-radius:9px;padding:.75rem 1.4rem;display:flex;align-items:center;gap:.75rem}
+.sm-c .sn{font-family:'Tajawal',sans-serif;font-size:1.3rem;font-weight:900;color:#fff}
+.sm-c .sl{font-size:.74rem;color:var(--muted)}
+.ldot{width:8px;height:8px;border-radius:50%;background:#ef4444;animation:blink 1.2s infinite}
+.str-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:1.3rem;max-width:1100px;margin:0 auto}
+.str-card{background:var(--card);border-radius:13px;overflow:hidden;border:1px solid var(--border2);cursor:pointer;transition:all .25s}
+.str-card:hover{border-color:rgba(16,127,225,.4);transform:translateY(-3px)}
+.str-thumb{width:100%;height:188px;background:#0d1520;position:relative;display:flex;align-items:center;justify-content:center;font-size:2rem;color:rgba(255,255,255,.12)}
+.live-b{position:absolute;top:.6rem;right:.6rem;background:#ef4444;color:#fff;font-size:.68rem;font-weight:700;padding:.18rem .5rem;border-radius:4px}
+.vc{position:absolute;bottom:.6rem;right:.6rem;background:rgba(0,0,0,.75);color:#fff;font-size:.73rem;font-weight:700;padding:.15rem .5rem;border-radius:4px}
+.str-inf{padding:.9rem .95rem}
+.str-ttl{font-weight:700;font-size:.86rem;color:#fff;margin-bottom:.22rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.str-usr{font-size:.76rem;color:var(--muted);margin-bottom:.4rem}
+.str-meta{display:flex;justify-content:space-between;font-size:.71rem;color:var(--muted)}
+
+/* ══ TEAM ══ */
+.tg{max-width:1100px;margin:0 auto 2.8rem}
+.tg-lbl{display:flex;align-items:center;justify-content:flex-end;gap:.45rem;margin-bottom:1.3rem;font-family:'Tajawal',sans-serif;font-weight:900;font-size:1rem;color:#fff}
+.tm-row{display:flex;gap:1.6rem;flex-wrap:wrap;justify-content:center}
+.mem{text-align:center;min-width:130px}
+.mem-av{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#162540,#253d5f);display:flex;align-items:center;justify-content:center;font-family:'Tajawal',sans-serif;font-weight:900;font-size:1rem;color:#fff;margin:0 auto .65rem;border:2px solid var(--border2);transition:border-color .2s}
+.mem:hover .mem-av{border-color:var(--accent)}
+.mem-name{font-family:'Tajawal',sans-serif;font-weight:900;font-size:.86rem;color:#fff;margin-bottom:.16rem}
+.mem-real{font-size:.73rem;color:var(--muted);margin-bottom:.22rem}
+.mem-role{font-size:.73rem;color:var(--accent);font-weight:600;margin-bottom:.4rem}
+.mem-socs{display:flex;justify-content:center;gap:.3rem}
+.msoc{width:20px;height:20px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:900}
+.msoc-k{background:#53fc18;color:#000}.msoc-x{background:#1d9bf0;color:#fff}.msoc-yt{background:#ff0000;color:#fff}
+.t-div{border:none;border-top:1px solid var(--border2);max-width:1100px;margin:0 auto 2.3rem}
+
+/* ══ JOBS ══ */
+.back-lnk{display:flex;align-items:center;justify-content:flex-end;gap:.35rem;font-size:.82rem;color:var(--muted);margin-bottom:1.8rem;cursor:pointer;transition:color .2s;background:none;border:none}
+.back-lnk:hover{color:#fff}
+.j-inner{max-width:860px;margin:0 auto}
+.j-lbl{font-family:'Tajawal',sans-serif;font-weight:700;font-size:.93rem;color:#fff;margin-bottom:1rem;display:flex;align-items:center;gap:.35rem}
+.cnt-b{background:rgba(255,255,255,.08);padding:.1rem .45rem;border-radius:4px;font-size:.74rem;margin-right:.35rem}
+.no-jobs{text-align:center;padding:3.5rem 2rem;border:1px dashed var(--border2);border-radius:12px}
+.nj-ico{font-size:2.6rem;margin-bottom:.8rem;opacity:.4}
+.no-jobs h3{font-family:'Tajawal',sans-serif;font-weight:900;font-size:1rem;color:#fff;margin-bottom:.35rem}
+.no-jobs p{font-size:.81rem;color:var(--muted)}
+
+/* ══ FAQ ══ */
+.faq-inner{max-width:790px;margin:0 auto}
+.faq-g{margin-bottom:2.2rem}
+.faq-gt{display:flex;align-items:center;gap:.45rem;justify-content:flex-end;font-weight:700;color:#fff;font-size:.9rem;margin-bottom:.9rem;padding-bottom:.5rem;border-bottom:1px solid var(--border2)}
+.faq-item{background:var(--card);border:1px solid var(--border2);border-radius:9px;margin-bottom:.5rem;overflow:hidden;transition:border-color .2s}
+.faq-item:hover{border-color:rgba(16,127,225,.3)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.1rem;cursor:pointer;font-size:.86rem;font-weight:600}
+.faq-num{color:var(--accent);font-family:'Tajawal',sans-serif;font-weight:900;min-width:1.3rem}
+.faq-arr{color:var(--muted);font-size:.9rem;transition:transform .25s}
+.faq-item.open .faq-arr{transform:rotate(180deg);color:var(--accent)}
+.faq-ans{max-height:0;overflow:hidden;transition:max-height .3s}
+.faq-item.open .faq-ans{max-height:200px}
+.faq-ai{padding:.1rem 1.1rem 1rem;font-size:.81rem;color:var(--muted);line-height:1.75;text-align:right}
+
+/* ══ FOOTER ══ */
+footer{background:var(--dark2);border-top:1px solid var(--border2);padding:2.6rem 2.5rem 1.6rem;text-align:center}
+.ft-logo{font-family:'Tajawal',sans-serif;font-size:1.4rem;font-weight:900;color:var(--accent);margin-bottom:.55rem}
+.ft-tag{font-size:.81rem;color:var(--muted);margin-bottom:1.3rem}
+.ft-lnks{display:flex;justify-content:center;gap:1.3rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.ft-lnks a{font-size:.79rem;color:var(--muted);transition:color .2s;cursor:pointer}
+.ft-lnks a:hover{color:#fff}
+.ft-socs{display:flex;justify-content:center;gap:.65rem;margin-bottom:1.2rem}
+.ft-copy{font-size:.74rem;color:var(--muted)}
+.ft-copy span{color:var(--accent)}
+
+/* ══ AUTH MODAL ══ */
+.modal-overlay{
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(0,0,0,.8);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;padding:1rem;
+}
+.modal-overlay.show{display:flex}
+.auth-box{
+  background:#0e1420;border:1px solid var(--border2);border-radius:18px;
+  width:100%;max-width:460px;padding:2.2rem 2rem;position:relative;
+  animation:slideUp .3s ease;
+}
+.auth-close{
+  position:absolute;top:1rem;left:1rem;
+  background:none;border:none;color:var(--muted);font-size:1.3rem;cursor:pointer;transition:color .2s;
+}
+.auth-close:hover{color:#fff}
+.auth-title{font-family:'Tajawal',sans-serif;font-weight:900;font-size:1.7rem;color:var(--accent);text-align:center;margin-bottom:.35rem}
+.auth-sub{font-size:.83rem;color:var(--muted);text-align:center;margin-bottom:1.6rem}
+.auth-socials{display:flex;gap:.8rem;margin-bottom:1.2rem}
+.auth-soc-btn{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:.55rem;
+  padding:.68rem;border-radius:10px;font-size:.85rem;font-weight:700;cursor:pointer;transition:all .2s;border:none;
+}
+.btn-steam{background:#1b2838;color:#c7d5e0;border:1px solid rgba(103,193,245,.2)}
+.btn-steam:hover{background:#2a475e;border-color:rgba(103,193,245,.5)}
+.btn-discord{background:#5865f2;color:#fff}
+.btn-discord:hover{background:#4752c4}
+.auth-or{display:flex;align-items:center;gap:.8rem;margin:.3rem 0 1rem;color:var(--muted);font-size:.78rem}
+.auth-or::before,.auth-or::after{content:'';flex:1;height:1px;background:var(--border2)}
+.auth-field{margin-bottom:1rem}
+.auth-field-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:.45rem}
+.auth-field label{font-size:.82rem;font-weight:600;color:var(--text)}
+.forgot-lnk{font-size:.78rem;color:var(--accent);cursor:pointer;background:none;border:none;font-family:'Cairo',sans-serif;transition:color .2s}
+.forgot-lnk:hover{color:#fff}
+.auth-input{
+  width:100%;background:#080c14;border:1px solid var(--border2);
+  border-radius:9px;padding:.72rem 1rem;color:var(--text);font-size:.86rem;
+  transition:border-color .2s;outline:none;direction:ltr;text-align:right;
+}
+.auth-input:focus{border-color:var(--accent)}
+.auth-input::placeholder{color:var(--muted)}
+.auth-submit{
+  width:100%;background:var(--accent);color:#fff;border:none;
+  padding:.78rem;border-radius:10px;font-size:.95rem;font-weight:700;
+  margin-top:.5rem;cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  box-shadow:0 0 18px var(--accent-glow);
+}
+.auth-submit:hover{background:var(--accent2)}
+.auth-switch{text-align:center;margin-top:1.1rem;font-size:.82rem;color:var(--muted)}
+.auth-switch a{color:var(--accent);cursor:pointer;font-weight:600;background:none;border:none;font-family:'Cairo',sans-serif}
+.auth-switch a:hover{text-decoration:underline}
+
+/* ══ ADMIN DASHBOARD ══ */
+#adminPage{display:none;padding-top:58px}
+#adminPage.active{display:block}
+.admin-layout{display:flex;min-height:calc(100vh - 58px)}
+.admin-sidebar{
+  width:240px;flex-shrink:0;
+  background:var(--dark2);border-left:1px solid var(--border2);
+  padding:1.5rem 0;position:sticky;top:58px;height:calc(100vh - 58px);overflow-y:auto;
+}
+.sidebar-section{margin-bottom:1.5rem}
+.sidebar-sect-title{font-size:.7rem;font-weight:700;color:var(--muted);padding:0 1.2rem;margin-bottom:.5rem;letter-spacing:.5px;text-transform:uppercase}
+.sidebar-lnk{
+  display:flex;align-items:center;gap:.65rem;
+  padding:.6rem 1.2rem;font-size:.84rem;font-weight:600;color:var(--muted);
+  cursor:pointer;transition:all .2s;border:none;background:none;width:100%;text-align:right;
+}
+.sidebar-lnk:hover{color:#fff;background:rgba(255,255,255,.04)}
+.sidebar-lnk.active{color:var(--accent);background:var(--accent-dim)}
+.sidebar-lnk svg{flex-shrink:0;opacity:.7}
+.admin-content{flex:1;padding:2rem;overflow:auto}
+.admin-panel{display:none}
+.admin-panel.active{display:block}
+.admin-panel-title{font-family:'Tajawal',sans-serif;font-weight:900;font-size:1.5rem;color:#fff;margin-bottom:.4rem}
+.admin-panel-sub{font-size:.83rem;color:var(--muted);margin-bottom:2rem}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.2rem;margin-bottom:2.5rem}
+.adm-stat{background:var(--card);border:1px solid var(--border2);border-radius:12px;padding:1.3rem 1.5rem}
+.adm-stat .as-n{font-family:'Tajawal',sans-serif;font-size:2rem;font-weight:900;color:var(--accent)}
+.adm-stat .as-l{font-size:.8rem;color:var(--muted);margin-top:.2rem}
+.adm-stat .as-icon{font-size:1.5rem;margin-bottom:.5rem}
+.admin-table-wrap{background:var(--card);border:1px solid var(--border2);border-radius:12px;overflow:hidden}
+.admin-table-hdr{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.3rem;border-bottom:1px solid var(--border2)}
+.admin-table-hdr h3{font-family:'Tajawal',sans-serif;font-weight:700;font-size:1rem;color:#fff}
+.btn-add{display:flex;align-items:center;gap:.4rem;background:var(--accent);color:#fff;border:none;padding:.45rem .9rem;border-radius:7px;font-size:.8rem;font-weight:700;cursor:pointer;transition:all .2s}
+.btn-add:hover{background:var(--accent2)}
+.adm-table{width:100%;border-collapse:collapse}
+.adm-table th{padding:.7rem 1rem;background:rgba(255,255,255,.03);font-size:.78rem;font-weight:700;color:var(--muted);text-align:right;border-bottom:1px solid var(--border2)}
+.adm-table td{padding:.75rem 1rem;font-size:.82rem;color:var(--text);border-bottom:1px solid var(--border2);vertical-align:middle}
+.adm-table tr:last-child td{border-bottom:none}
+.adm-table tr:hover td{background:rgba(16,127,225,.04)}
+.tbl-actions{display:flex;gap:.4rem;justify-content:flex-start}
+.btn-edit{background:rgba(16,127,225,.15);color:var(--accent);border:1px solid rgba(16,127,225,.3);padding:.3rem .65rem;border-radius:5px;font-size:.75rem;cursor:pointer;transition:all .2s;font-family:'Cairo',sans-serif}
+.btn-edit:hover{background:var(--accent);color:#fff}
+.btn-del{background:rgba(239,68,68,.12);color:#ef4444;border:1px solid rgba(239,68,68,.3);padding:.3rem .65rem;border-radius:5px;font-size:.75rem;cursor:pointer;transition:all .2s;font-family:'Cairo',sans-serif}
+.btn-del:hover{background:#ef4444;color:#fff}
+.badge{display:inline-block;padding:.18rem .6rem;border-radius:4px;font-size:.7rem;font-weight:700}
+.badge-blue{background:var(--accent-dim);color:var(--accent)}
+.badge-green{background:rgba(34,197,94,.12);color:#22c55e}
+.badge-red{background:rgba(239,68,68,.12);color:#ef4444}
+.badge-orange{background:rgba(249,115,22,.12);color:#f97316}
+.role-badge{display:inline-block;padding:.18rem .6rem;border-radius:4px;font-size:.7rem;font-weight:700}
+.rb-owner{background:rgba(16,127,225,.18);color:var(--accent)}
+.rb-admin{background:rgba(249,115,22,.15);color:#f97316}
+.rb-mod{background:rgba(34,197,94,.12);color:#22c55e}
+.rb-member{background:rgba(255,255,255,.07);color:var(--muted)}
+.form-modal-overlay{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:1rem}
+.form-modal-overlay.show{display:flex}
+.form-box{background:#0e1420;border:1px solid var(--border2);border-radius:16px;width:100%;max-width:500px;padding:1.8rem 1.6rem;position:relative;animation:slideUp .3s ease;max-height:90vh;overflow-y:auto}
+.fm-title{font-family:'Tajawal',sans-serif;font-weight:900;font-size:1.2rem;color:#fff;margin-bottom:1.4rem}
+.fm-close{position:absolute;top:1rem;left:1rem;background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;transition:color .2s}
+.fm-close:hover{color:#fff}
+.fm-field{margin-bottom:1rem}
+.fm-field label{display:block;font-size:.8rem;font-weight:600;color:var(--text);margin-bottom:.38rem}
+.fm-input{width:100%;background:#080c14;border:1px solid var(--border2);border-radius:8px;padding:.65rem .9rem;color:var(--text);font-size:.84rem;transition:border-color .2s;outline:none;direction:rtl}
+.fm-input:focus{border-color:var(--accent)}
+.fm-select{width:100%;background:#080c14;border:1px solid var(--border2);border-radius:8px;padding:.65rem .9rem;color:var(--text);font-size:.84rem;outline:none;transition:border-color .2s;direction:rtl}
+.fm-select:focus{border-color:var(--accent)}
+.fm-btns{display:flex;gap:.7rem;margin-top:1.3rem;justify-content:flex-end}
+.btn-cancel{background:rgba(255,255,255,.07);color:var(--text);border:1px solid var(--border2);padding:.55rem 1.2rem;border-radius:8px;font-size:.84rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Cairo',sans-serif}
+.btn-cancel:hover{background:rgba(255,255,255,.12)}
+.btn-save{background:var(--accent);color:#fff;border:none;padding:.55rem 1.2rem;border-radius:8px;font-size:.84rem;font-weight:700;cursor:pointer;transition:all .2s;font-family:'Cairo',sans-serif}
+.btn-save:hover{background:var(--accent2)}
+.toast{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:9999;
+  background:#0e1420;border:1px solid var(--border2);border-radius:10px;
+  padding:.8rem 1.3rem;font-size:.84rem;font-weight:600;color:#fff;
+  display:flex;align-items:center;gap:.6rem;
+  transform:translateY(80px);opacity:0;transition:all .3s;pointer-events:none;
+}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{border-color:var(--green)}
+.toast.error{border-color:var(--red)}
+.confirm-modal{position:fixed;inset:0;z-index:4000;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center}
+.confirm-modal.show{display:flex}
+.confirm-box{background:#0e1420;border:1px solid var(--border2);border-radius:14px;padding:1.6rem 1.8rem;max-width:380px;width:100%;text-align:center}
+.confirm-box h3{font-family:'Tajawal',sans-serif;font-weight:900;font-size:1.1rem;color:#fff;margin-bottom:.5rem}
+.confirm-box p{font-size:.83rem;color:var(--muted);margin-bottom:1.4rem;line-height:1.6}
+.confirm-btns{display:flex;gap:.7rem;justify-content:center}
+.perm-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.5rem}
+.perm-item{display:flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:6px;padding:.45rem .7rem;cursor:pointer;transition:all .2s}
+.perm-item:hover{border-color:var(--accent);background:var(--accent-dim)}
+.perm-item.checked{border-color:var(--accent);background:var(--accent-dim)}
+.perm-item input{accent-color:var(--accent)}
+.perm-item label{font-size:.78rem;color:var(--text);cursor:pointer}
+.stats-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.2)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.fu{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.fu.vis{opacity:1;transform:none}
+
+@media (max-width: 768px){
+
+  /* ═════ NAV ═════ */
+
+  #mainNav{
+    padding: 0 .8rem;
+    height: 54px;
+    position: relative;
+  }
+
+  .nav-logo-txt{
+    font-size: .95rem;
+  }
+
+  .nav-links{
+    display:flex !important;
+    flex-direction:column;
+    position:absolute;
+    top:54px;
+    right:0;
+    left:0;
+    background:#0c0f15;
+    padding:1rem 0;
+    gap:1rem;
+    text-align:center;
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+
+  .nav-links a{
+    font-size:.85rem;
+  }
+
+  .btn-store{
+    padding: .35rem .7rem;
+    font-size: .7rem;
+  }
+
+  .user-menu-btn{
+    padding: .3rem .6rem;
+    font-size: .7rem;
+  }
+
+  /* ═════ HERO ═════ */
+
+  #heroSec{
+    min-height: auto;
+    height: auto;
+    padding: 6rem 0 3rem; 
+  }
+
+  .hero-title{
+    font-size: 2.2rem;
+    line-height: 1.2;
+  }
+
+  .hero-desc{
+    font-size: .85rem;
+    padding: 0 .5rem;
+  }
+
+  .hero-btns{
+    flex-direction: column;
+    gap: .8rem;
+  }
+
+  .btn-prim,
+  .btn-sec{
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* ═════ SECTIONS ═════ */
+
+  .sec{
+    padding: 2.5rem 1rem;
+  }
+
+  .sec-hdr h2{
+    font-size: 1.6rem;
+  }
+
+  .sec-hdr p{
+    font-size: .8rem;
+  }
+
+  /* ═════ CARDS ═════ */
+
+  .ev-grid,
+  .cr-grid,
+  .str-grid{
+    grid-template-columns: 1fr;
+  }
+
+  /* ═════ ADMIN ═════ */
+
+  .admin-layout{
+    flex-direction: column;
+  }
+
+  .admin-content{
+    padding: 1rem;
+  }
+
+  .admin-grid{
+    grid-template-columns: 1fr;
+  }
+
+  .adm-table{
+    font-size: .75rem;
+  }
+
+  .adm-table th,
+  .adm-table td{
+    padding: .55rem;
+  }
+
+  /* ═════ MODALS ═════ */
+
+  .auth-box,
+  .form-box{
+    padding: 1.4rem 1.2rem;
+    border-radius: 14px;
+  }
+
+  /* ═════ STATS ═════ */
+
+  .stats-row{
+    gap: 1rem;
+  }
+
+  .st-item .n{
+    font-size: 1.3rem;
+  }
+
+  .st-item .l{
+    font-size: .7rem;
+  }
+
+  /* ═════ FOOTER ═════ */
+
+  footer{
+    padding: 2rem 1rem;
+  }
+
+  .ft-lnks{
+    gap: .7rem;
+  }
+
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="mainNav">
+  <div class="nav-logo" onclick="showPage('home')">
+    <div class="logo-box">27</div>
+    <span class="nav-logo-txt">TWENTYSAVEN</span>
+  </div>
+  <div class="nav-links">
+    <a onclick="showPage('home')" class="active" id="nl-home">الرئيسية</a>
+    <a onclick="scrollToSec('creators')" id="nl-creators">صناع المحتوى</a>
+    <a onclick="scrollToSec('teamSec')" id="nl-team">الفريق</a>
+    <a onclick="scrollToSec('streamsSec')" id="nl-streams">البث المباشر</a>
+    <a onclick="scrollToSec('jobsSec')" id="nl-jobs">الوظائف</a>
+    <a onclick="scrollToSec('faqSec')" id="nl-faq">الأسئلة</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-ico" title="اللغة"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg></button>
+    <div id="navAuth">
+      <button class="btn-store" onclick="openModal('login')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        تسجيل الدخول
+      </button>
+    </div>
+    <div id="navUser" style="display:none">
+      <div style="display:flex;align-items:center;gap:.6rem">
+        <button class="user-menu-btn" id="navUserBtn" onclick="toggleUserMenu()">
+          <div class="user-av" id="navUserAv">U</div>
+          <span id="navUserName">مستخدم</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div id="userDropdown" style="display:none;position:absolute;top:52px;left:1rem;background:#0e1420;border:1px solid var(--border2);border-radius:10px;padding:.5rem;min-width:160px;z-index:999">
+          <button onclick="showPage('admin')" style="display:flex;align-items:center;gap:.5rem;width:100%;padding:.55rem .8rem;border-radius:6px;background:none;border:none;color:var(--text);font-size:.82rem;cursor:pointer;font-family:Cairo,sans-serif" onmouseover="this.style.background='rgba(16,127,225,.1)'" onmouseout="this.style.background='none'" id="adminBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            لوحة التحكم
+          </button>
+          <button onclick="logout()" style="display:flex;align-items:center;gap:.5rem;width:100%;padding:.55rem .8rem;border-radius:6px;background:none;border:none;color:#ef4444;font-size:.82rem;cursor:pointer;font-family:Cairo,sans-serif" onmouseover="this.style.background='rgba(239,68,68,.08)'" onmouseout="this.style.background='none'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            تسجيل خروج
+          </button>
+        </div>
+      </div>
+    </div>
+    <button class="btn-store" onclick="openModal('login')" style="margin-right:.4rem" id="storeBtn">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      المتجر
+    </button>
+  </div>
+</nav>
+
+<!-- ══ HOME PAGE ══ -->
+<div id="homePage" class="page active" style="padding-top:58px">
+
+<!-- HERO -->
+<section id="heroSec">
+  <div class="hero-bg"></div>
+  <div class="hero-content fu" id="heroContent">
+    <div class="hero-badge"><span class="dot"></span>رقم 1 كأفضل مجتمع حياة واقعية في الشرق الأوسط</div>
+    <h1 class="hero-title"><span class="l1">المدينة</span><span class="l2">السابعة</span></h1>
+    <p class="hero-desc">أفضل تجربة حياة واقعية في GTA V، انضم لأكثر من <span id="heroPlayers">300,000</span> لاعب في عالم مليء بالأحداث والقصص التي لا تُنسى.</p>
+    <div class="hero-btns">
+      <button class="btn-prim" onclick="openModal('register')">انضم الآن <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></button>
+      <button class="btn-sec" onclick="scrollToSec('eventsSec')">اعرف المزيد <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+    <div class="hero-socs">
+      <a href="#" class="soc-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.259 5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a href="#" class="soc-ic"><svg width="15" height="15" viewBox="0 0 71 55" fill="currentColor"><path d="M60.1 4.9A58.5 58.5 0 0045.7.9a.2.2 0 00-.2.1 40.6 40.6 0 00-1.8 3.7 54.1 54.1 0 00-16.2 0A37.8 37.8 0 0025.6 1a.2.2 0 00-.2-.1A58.4 58.4 0 0010.9 4.9a.2.2 0 00-.1.1C1.6 18.7-.9 32 .3 45.1a.2.2 0 00.1.2 58.8 58.8 0 0017.7 8.9.2.2 0 00.2-.1 42 42 0 003.6-5.9.2.2 0 00-.1-.3 38.7 38.7 0 01-5.5-2.6.2.2 0 010-.3l1.1-.9a.2.2 0 01.2 0c11.6 5.3 24.1 5.3 35.5 0a.2.2 0 01.2 0l1.1.9a.2.2 0 010 .3 36.1 36.1 0 01-5.5 2.6.2.2 0 00-.1.3 47.1 47.1 0 003.6 5.9.2.2 0 00.2.1 58.6 58.6 0 0017.7-8.9.2.2 0 00.1-.2c1.5-15.3-2.5-28.5-10.6-40.3a.2.2 0 00-.1-.1zM23.7 37.3c-3.5 0-6.4-3.2-6.4-7.1s2.8-7.1 6.4-7.1c3.6 0 6.5 3.2 6.4 7.1 0 3.9-2.8 7.1-6.4 7.1zm23.6 0c-3.5 0-6.4-3.2-6.4-7.1s2.8-7.1 6.4-7.1c3.6 0 6.5 3.2 6.4 7.1 0 3.9-2.8 7.1-6.4 7.1z"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="statsBar">
+  <div class="stats-row" id="statsRow">
+    <div class="st-item"><div class="n" id="st0">+300K</div><div class="l">لاعب مسجل</div></div>
+    <div class="st-item"><div class="n" id="st1">2,500+</div><div class="l">متصل الآن</div></div>
+    <div class="st-item"><div class="n" id="st2">+6</div><div class="l">سنوات خبرة</div></div>
+    <div class="st-item"><div class="n" id="st3">#1</div><div class="l">في الشرق الأوسط</div></div>
+    <div class="st-item"><div class="n" id="st4">500+</div><div class="l">حدث مباشر</div></div>
+  </div>
+</section>
+
+<!-- SERVER -->
+<section class="sec" id="serverSec" style="background:var(--dark)">
+  <div class="sec-hdr fu"><h2>اختر أفضل تجربة لك</h2><p>اختر سيرفر وابدأ رحلتك في عالم TwentySaven.</p></div>
+  <div class="server-wrap">
+    <div class="sv-card fu">
+      <div class="sv-img"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&q=80" alt=""/></div>
+      <div class="sv-body">
+        <h3>TS Whitelist RP</h3>
+        <p>خادم لاعب أدوار بقائمة بيضاء مميزة مع RP عالي الجودة، نصوص مخصصة، وأسبقية في قائمة الانتظار. يتطلب التقديم.</p>
+        <button class="btn-full" onclick="openModal('register')">اتصل</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="sec" id="eventsSec" style="background:var(--dark2)">
+  <div class="sec-hdr fu"><h2>أحداث المدينة السابعة</h2><p>أهم الأحداث وأكبرها في TwentySaven</p></div>
+  <div class="ftabs">
+    <button class="ftab active" onclick="filterEv(this,'all')">الكل</button>
+    <button class="ftab" onclick="filterEv(this,'war')">War</button>
+    <button class="ftab" onclick="filterEv(this,'racing')">Racing</button>
+    <button class="ftab" onclick="filterEv(this,'heist')">Heist</button>
+    <button class="ftab" onclick="filterEv(this,'rivalry')">Rivalry</button>
+    <button class="ftab" onclick="filterEv(this,'event')">Event</button>
+  </div>
+  <div class="ev-grid" id="eventsGrid"></div>
+  <div class="pgn"><button class="pg-b">›</button><span class="pg-info" id="evPage">1 / 1</span><button class="pg-b">‹</button></div>
+</section>
+
+<!-- CREATORS -->
+<section class="sec" id="creators" style="background:var(--dark)">
+  <div class="sec-hdr fu"><h2>قائمة صناع المحتوى</h2><p>تعرفوا على صناع المحتوى في TwentySaven</p></div>
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="sec-lbl"><svg width="14" height="14" viewBox="0 0 24 24" fill="var(--accent)"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>صناع محتوى مميزون</div>
+    <div class="cr-grid" id="creatorsGrid"></div>
+  </div>
+</section>
+
+<!-- STREAMS -->
+<section class="sec" id="streamsSec" style="background:var(--dark2)">
+  <div class="sec-hdr fu"><h2>جميع البثوث المباشرة <span style="color:#ef4444">⏺</span></h2><p>شاهد صناع محتوى TwentySaven على كيك</p></div>
+  <div class="sm-row" id="streamsMeta">
+    <div class="sm-c"><div class="ldot"></div><div><div class="sn" id="liveCount">2</div><div class="sl">Live Streams</div></div></div>
+    <div class="sm-c"><span style="color:#22c55e">👁</span><div><div class="sn" id="viewersCount">2,551</div><div class="sl">Total Viewers</div></div></div>
+  </div>
+  <div class="str-grid" id="streamsGrid"></div>
+</section>
+
+<!-- TEAM -->
+<section class="sec" id="teamSec" style="background:var(--dark)">
+  <div class="sec-hdr fu"><h2>الفريق وراء المدينة السابعة</h2><p>تعرفوا على الفريق الإداري والتقني</p></div>
+  <div id="teamGroups"></div>
+</section>
+
+<!-- JOBS -->
+<section class="sec" id="jobsSec" style="background:var(--dark2)">
+  <button class="back-lnk" onclick="scrollToTop()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>العودة للرئيسية</button>
+  <div class="sec-hdr fu"><h2>انضم لفريقنا</h2><p>نبحث عن أشخاص موهوبين للانضمام لاستوديوهات TwentySaven.</p></div>
+  <div class="j-inner">
+    <div class="j-lbl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>المناصب المتاحة<span class="cnt-b" id="jobsCount">0 مناصب</span></div>
+    <div id="jobsList"><div class="no-jobs"><div class="nj-ico">💼</div><h3>لا توجد مناصب متاحة</h3><p>تابعنا على وسائل التواصل للإعلانات.</p></div></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faqSec" style="background:var(--dark)">
+  <button class="back-lnk" onclick="scrollToTop()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>العودة للرئيسية</button>
+  <div class="sec-hdr fu"><h2>هل لديك أسئلة؟</h2><p>تواصل معنا على <a href="#" style="color:var(--accent)">تويتر/X</a> للمزيد من المساعدة.</p></div>
+  <div class="faq-inner">
+    <div class="faq-g">
+      <div class="faq-gt"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>البدء</div>
+      <div class="faq-item" onclick="tglFaq(this)"><div class="faq-q"><span class="faq-arr">∨</span><span><span class="faq-num">1 </span>كيف يمكنني إنشاء حساب على موقع TS Studios؟</span></div><div class="faq-ans"><div class="faq-ai">قم بالنقر على زر تسجيل الدخول، ثم اختر إنشاء حساب جديد وأدخل بياناتك.</div></div></div>
+      <div class="faq-item" onclick="tglFaq(this)"><div class="faq-q"><span class="faq-arr">∨</span><span><span class="faq-num">2 </span>ما هي عملية الانضمام؟</span></div><div class="faq-ans"><div class="faq-ai">بعد إنشاء الحساب، قدّم طلب انضمام عبر نموذج التقديم، وسيتم مراجعة طلبك خلال 24-48 ساعة.</div></div></div>
+    </div>
+    <div class="faq-g">
+      <div class="faq-gt"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>إعداد الحساب</div>
+      <div class="faq-item" onclick="tglFaq(this)"><div class="faq-q"><span class="faq-arr">∨</span><span><span class="faq-num">1 </span>كيف أربط حسابي على Discord و Steam؟</span></div><div class="faq-ans"><div class="faq-ai">توجه إلى إعدادات الحساب وستجد خياراً لربط حسابات Discord و Steam.</div></div></div>
+      <div class="faq-item" onclick="tglFaq(this)"><div class="faq-q"><span class="faq-arr">∨</span><span><span class="faq-num">2 </span>نسيت كلمة المرور. كيف يمكنني إعادة تعيينها؟</span></div><div class="faq-ans"><div class="faq-ai">انقر على "نسيت كلمة المرور" في صفحة تسجيل الدخول وأدخل بريدك الإلكتروني.</div></div></div>
+      <div class="faq-item" onclick="tglFaq(this)"><div class="faq-q"><span class="faq-arr">∨</span><span><span class="faq-num">3 </span>لا أستطيع تسجيل الدخول. ماذا يجب أن أفعل؟</span></div><div class="faq-ans"><div class="faq-ai">تحقق من صحة البريد الإلكتروني وكلمة المرور، وإذا استمرت المشكلة تواصل مع الدعم.</div></div></div>
+    </div>
+    <div class="faq-g">
+      <div class="faq-gt"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>القائمة البيضاء والوصول</div>
+      <div class="faq-item" onclick="tglFaq(this)"><div class="faq-q"><span class="faq-arr">∨</span><span><span class="faq-num">1 </span>ما هو طلب القائمة البيضاء؟</span></div><div class="faq-ans"><div class="faq-ai">نظام للتحقق من اللاعبين الراغبين بالانضمام لسيرفر RP المتطور.</div></div></div>
+      <div class="faq-item" onclick="tglFaq(this)"><div class="faq-q"><span class="faq-arr">∨</span><span><span class="faq-num">2 </span>تمت إزالة قائمة الانتظار الخاصة بي.</span></div><div class="faq-ans"><div class="faq-ai">تواصل مع فريق الدعم عبر تذكرة في ديسكورد لمعرفة سبب الإزالة.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-logo">TWENTYSAVEN</div>
+  <div class="ft-tag">#1 GTA V RP في الشرق الأوسط</div>
+  <div class="ft-lnks">
+    <a onclick="scrollToTop()">الرئيسية</a>
+    <a onclick="scrollToSec('creators')">صناع المحتوى</a>
+    <a onclick="scrollToSec('teamSec')">الفريق</a>
+    <a onclick="scrollToSec('streamsSec')">البث المباشر</a>
+    <a onclick="scrollToSec('jobsSec')">الوظائف</a>
+    <a onclick="scrollToSec('faqSec')">الأسئلة</a>
+  </div>
+  <div class="ft-socs">
+    <a href="#" class="soc-ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.259 5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+    <a href="#" class="soc-ic"><svg width="14" height="14" viewBox="0 0 71 55" fill="currentColor"><path d="M60.1 4.9A58.5 58.5 0 0045.7.9a.2.2 0 00-.2.1 40.6 40.6 0 00-1.8 3.7 54.1 54.1 0 00-16.2 0A37.8 37.8 0 0025.6 1a.2.2 0 00-.2-.1A58.4 58.4 0 0010.9 4.9a.2.2 0 00-.1.1C1.6 18.7-.9 32 .3 45.1a.2.2 0 00.1.2 58.8 58.8 0 0017.7 8.9.2.2 0 00.2-.1 42 42 0 003.6-5.9.2.2 0 00-.1-.3 38.7 38.7 0 01-5.5-2.6.2.2 0 010-.3l1.1-.9a.2.2 0 01.2 0c11.6 5.3 24.1 5.3 35.5 0a.2.2 0 01.2 0l1.1.9a.2.2 0 010 .3 36.1 36.1 0 01-5.5 2.6.2.2 0 00-.1.3 47.1 47.1 0 003.6 5.9.2.2 0 00.2.1 58.6 58.6 0 0017.7-8.9.2.2 0 00.1-.2c1.5-15.3-2.5-28.5-10.6-40.3a.2.2 0 00-.1-.1zM23.7 37.3c-3.5 0-6.4-3.2-6.4-7.1s2.8-7.1 6.4-7.1c3.6 0 6.5 3.2 6.4 7.1 0 3.9-2.8 7.1-6.4 7.1zm23.6 0c-3.5 0-6.4-3.2-6.4-7.1s2.8-7.1 6.4-7.1c3.6 0 6.5 3.2 6.4 7.1 0 3.9-2.8 7.1-6.4 7.1z"/></svg></a>
+  </div>
+  <div class="ft-copy">© 2026 <span>TwentySaven</span>. جميع الحقوق محفوظة.</div>
+</footer>
+</div><!-- end homePage -->
+
+<!-- ══ ADMIN PAGE ══ -->
+<div id="adminPage">
+  <div class="admin-layout">
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-sect-title">عام</div>
+        <button class="sidebar-lnk active" onclick="showAdminPanel('dashboard')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>لوحة التحكم</button>
+        <button class="sidebar-lnk" onclick="showAdminPanel('stats')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>الإحصائيات</button>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-sect-title">المحتوى</div>
+        <button class="sidebar-lnk" onclick="showAdminPanel('events')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>الأحداث</button>
+        <button class="sidebar-lnk" onclick="showAdminPanel('creators')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 014-4h4a4 4 0 014 4v2"/></svg>صناع المحتوى</button>
+        <button class="sidebar-lnk" onclick="showAdminPanel('streams')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 010 8.49m-8.48-.01a6 6 0 010-8.49m11.31-2.82a10 10 0 010 14.14m-14.14 0a10 10 0 010-14.14"/></svg>البثوث المباشرة</button>
+        <button class="sidebar-lnk" onclick="showAdminPanel('jobs')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>الوظائف</button>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-sect-title">الفريق</div>
+        <button class="sidebar-lnk" onclick="showAdminPanel('team')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>أعضاء الفريق</button>
+        <button class="sidebar-lnk" onclick="showAdminPanel('users')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>إدارة المستخدمين</button>
+      </div>
+      <div class="sidebar-section" style="margin-top:auto">
+        <button class="sidebar-lnk" onclick="showPage('home')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>العودة للموقع</button>
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <div class="admin-content">
+
+      <!-- Dashboard -->
+      <div id="panel-dashboard" class="admin-panel active">
+        <div class="admin-panel-title">لوحة التحكم</div>
+        <div class="admin-panel-sub">مرحباً بك في نظام إدارة TwentySaven</div>
+        <div class="admin-grid">
+          <div class="adm-stat"><div class="as-icon">📅</div><div class="as-n" id="adm-ev-cnt">4</div><div class="as-l">إجمالي الأحداث</div></div>
+          <div class="adm-stat"><div class="as-icon">🎬</div><div class="as-n" id="adm-cr-cnt">4</div><div class="as-l">صناع المحتوى</div></div>
+          <div class="adm-stat"><div class="as-icon">📺</div><div class="as-n" id="adm-str-cnt">2</div><div class="as-l">البثوث المباشرة</div></div>
+          <div class="adm-stat"><div class="as-icon">👥</div><div class="as-n" id="adm-tm-cnt">7</div><div class="as-l">أعضاء الفريق</div></div>
+          <div class="adm-stat"><div class="as-icon">💼</div><div class="as-n" id="adm-jb-cnt">0</div><div class="as-l">الوظائف المفتوحة</div></div>
+          <div class="adm-stat"><div class="as-icon">👤</div><div class="as-n" id="adm-usr-cnt">1</div><div class="as-l">المستخدمون</div></div>
+        </div>
+        <div class="admin-table-wrap">
+          <div class="admin-table-hdr"><h3>آخر النشاطات</h3></div>
+          <table class="adm-table" style="width:100%">
+            <tr><td>تم تسجيل الدخول</td><td><span class="badge badge-green">نجاح</span></td><td style="color:var(--muted);font-size:.78rem">الآن</td></tr>
+            <tr><td>تم تحديث الإحصائيات</td><td><span class="badge badge-blue">تحديث</span></td><td style="color:var(--muted);font-size:.78rem">منذ قليل</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div id="panel-stats" class="admin-panel">
+        <div class="admin-panel-title">الإحصائيات</div>
+        <div class="admin-panel-sub">تحكم في الأرقام الظاهرة في شريط الإحصائيات</div>
+        <div class="admin-table-wrap">
+          <div class="admin-table-hdr"><h3>تعديل الإحصائيات</h3><button class="btn-add" onclick="saveStats()">💾 حفظ التغييرات</button></div>
+          <div style="padding:1.5rem">
+            <div class="stats-edit-grid">
+              <div class="fm-field"><label>اللاعبون المسجلون</label><input class="fm-input" id="se0" value="+300K"/></div>
+              <div class="fm-field"><label>متصل الآن</label><input class="fm-input" id="se1" value="2,500+"/></div>
+              <div class="fm-field"><label>سنوات الخبرة</label><input class="fm-input" id="se2" value="+6"/></div>
+              <div class="fm-field"><label>الترتيب</label><input class="fm-input" id="se3" value="#1"/></div>
+              <div class="fm-field"><label>الأحداث المباشرة</label><input class="fm-input" id="se4" value="500+"/></div>
+              <div class="fm-field"><label>نص هيرو (عدد اللاعبين)</label><input class="fm-input" id="se5" value="300,000"/></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Events -->
+      <div id="panel-events" class="admin-panel">
+        <div class="admin-panel-title">إدارة الأحداث</div>
+        <div class="admin-panel-sub">أضف أو عدّل أو احذف أحداث المدينة</div>
+        <div class="admin-table-wrap">
+          <div class="admin-table-hdr"><h3>الأحداث (<span id="ev-count">0</span>)</h3><button class="btn-add" onclick="openFormModal('event')">+ إضافة حدث</button></div>
+          <table class="adm-table" id="eventsTable"><thead><tr><th>العنوان</th><th>التصنيف</th><th>التاريخ</th><th>المشاهدات</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="eventsTableBody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- Creators -->
+      <div id="panel-creators" class="admin-panel">
+        <div class="admin-panel-title">إدارة صناع المحتوى</div>
+        <div class="admin-panel-sub">أضف أو احذف صناع المحتوى</div>
+        <div class="admin-table-wrap">
+          <div class="admin-table-hdr"><h3>صناع المحتوى (<span id="cr-count">0</span>)</h3><button class="btn-add" onclick="openFormModal('creator')">+ إضافة صانع</button></div>
+          <table class="adm-table" id="creatorsTable"><thead><tr><th>الاسم</th><th>المنصة</th><th>النوع</th><th>إجراءات</th></tr></thead><tbody id="creatorsTableBody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- Streams -->
+      <div id="panel-streams" class="admin-panel">
+        <div class="admin-panel-title">إدارة البثوث المباشرة</div>
+        <div class="admin-panel-sub">أضف أو احذف البثوث المباشرة</div>
+        <div class="admin-table-wrap">
+          <div class="admin-table-hdr"><h3>البثوث (<span id="str-count">0</span>)</h3><button class="btn-add" onclick="openFormModal('stream')">+ إضافة بث</button></div>
+          <table class="adm-table"><thead><tr><th>العنوان</th><th>الستريمر</th><th>المشاهدون</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="streamsTableBody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- Jobs -->
+      <div id="panel-jobs" class="admin-panel">
+        <div class="admin-panel-title">إدارة الوظائف</div>
+        <div class="admin-panel-sub">أضف أو احذف الوظائف المتاحة</div>
+        <div class="admin-table-wrap">
+          <div class="admin-table-hdr"><h3>الوظائف (<span id="jb-count">0</span>)</h3><button class="btn-add" onclick="openFormModal('job')">+ إضافة وظيفة</button></div>
+          <table class="adm-table"><thead><tr><th>الوظيفة</th><th>القسم</th><th>النوع</th><th>إجراءات</th></tr></thead><tbody id="jobsTableBody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- Team -->
+      <div id="panel-team" class="admin-panel">
+        <div class="admin-panel-title">إدارة الفريق</div>
+        <div class="admin-panel-sub">أضف أو عدّل أو احذف أعضاء الفريق</div>
+        <div class="admin-table-wrap">
+          <div class="admin-table-hdr"><h3>أعضاء الفريق (<span id="tm-count">0</span>)</h3><button class="btn-add" onclick="openFormModal('member')">+ إضافة عضو</button></div>
+          <table class="adm-table"><thead><tr><th>الاسم</th><th>الاسم الحقيقي</th><th>المجموعة</th><th>الدور</th><th>إجراءات</th></tr></thead><tbody id="teamTableBody"></tbody></table>
+        </div>
+      </div>
+
+      <!-- Users -->
+      <div id="panel-users" class="admin-panel">
+        <div class="admin-panel-title">إدارة المستخدمين</div>
+        <div class="admin-panel-sub">إدارة حسابات المستخدمين والصلاحيات</div>
+        <div class="admin-table-wrap">
+          <div class="admin-table-hdr"><h3>المستخدمون (<span id="usr-count">0</span>)</h3></div>
+          <table class="adm-table"><thead><tr><th>المستخدم</th><th>البريد</th><th>الصلاحية</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="usersTableBody"></tbody></table>
+        </div>
+      </div>
+
+    </div><!-- end admin-content -->
+  </div><!-- end admin-layout -->
+</div><!-- end adminPage -->
+
+<!-- ══ AUTH MODALS ══ -->
+<div class="modal-overlay" id="loginModal">
+  <div class="auth-box">
+    <button class="auth-close" onclick="closeModal('login')">✕</button>
+    <div class="auth-title">تسجيل الدخول</div>
+    <div class="auth-sub">مرحباً بعودتك إلى TwentySaven</div>
+    <div class="auth-socials">
+      <button class="auth-soc-btn btn-steam" onclick="socialLogin('Steam')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.606 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.503 1.009 2.459-.397.957-1.501 1.41-2.455 1.008zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
+        Steam
+      </button>
+      <button class="auth-soc-btn btn-discord" onclick="socialLogin('Discord')">
+        <svg width="18" height="18" viewBox="0 0 71 55" fill="currentColor"><path d="M60.1 4.9A58.5 58.5 0 0045.7.9a.2.2 0 00-.2.1 40.6 40.6 0 00-1.8 3.7 54.1 54.1 0 00-16.2 0A37.8 37.8 0 0025.6 1a.2.2 0 00-.2-.1A58.4 58.4 0 0010.9 4.9a.2.2 0 00-.1.1C1.6 18.7-.9 32 .3 45.1a.2.2 0 00.1.2 58.8 58.8 0 0017.7 8.9.2.2 0 00.2-.1 42 42 0 003.6-5.9.2.2 0 00-.1-.3 38.7 38.7 0 01-5.5-2.6.2.2 0 010-.3l1.1-.9a.2.2 0 01.2 0c11.6 5.3 24.1 5.3 35.5 0a.2.2 0 01.2 0l1.1.9a.2.2 0 010 .3 36.1 36.1 0 01-5.5 2.6.2.2 0 00-.1.3 47.1 47.1 0 003.6 5.9.2.2 0 00.2.1 58.6 58.6 0 0017.7-8.9.2.2 0 00.1-.2c1.5-15.3-2.5-28.5-10.6-40.3a.2.2 0 00-.1-.1zM23.7 37.3c-3.5 0-6.4-3.2-6.4-7.1s2.8-7.1 6.4-7.1c3.6 0 6.5 3.2 6.4 7.1 0 3.9-2.8 7.1-6.4 7.1zm23.6 0c-3.5 0-6.4-3.2-6.4-7.1s2.8-7.1 6.4-7.1c3.6 0 6.5 3.2 6.4 7.1 0 3.9-2.8 7.1-6.4 7.1z"/></svg>
+        Discord
+      </button>
+    </div>
+    <div class="auth-or">OR</div>
+    <div class="auth-field">
+      <div class="auth-field-hdr"><label>البريد الإلكتروني</label></div>
+      <input class="auth-input" type="email" placeholder="your@email.com" id="loginEmail"/>
+    </div>
+    <div class="auth-field">
+      <div class="auth-field-hdr">
+        <label>كلمة المرور</label>
+        <button class="forgot-lnk" onclick="showForgot()">نسيت كلمة المرور؟</button>
+      </div>
+      <input class="auth-input" type="password" placeholder="6 أحرف على الأقل" id="loginPass"/>
+    </div>
+    <button class="auth-submit" onclick="doLogin()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><path d="M10 14L21 3"/><path d="M21 16v5a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h5"/></svg>
+      تسجيل الدخول
+    </button>
+    <div class="auth-switch">تحتاج حساب؟ <a onclick="switchModal('login','register')">أنشئ واحداً</a></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="registerModal">
+  <div class="auth-box">
+    <button class="auth-close" onclick="closeModal('register')">✕</button>
+    <div class="auth-title">إنشاء حساب</div>
+    <div class="auth-sub">انضم لمجتمع TwentySaven</div>
+    <div class="auth-socials">
+      <button class="auth-soc-btn btn-steam" onclick="socialLogin('Steam')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.606 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.503 1.009 2.459-.397.957-1.501 1.41-2.455 1.008zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
+        Steam
+      </button>
+      <button class="auth-soc-btn btn-discord" onclick="socialLogin('Discord')">
+        <svg width="18" height="18" viewBox="0 0 71 55" fill="currentColor"><path d="M60.1 4.9A58.5 58.5 0 0045.7.9a.2.2 0 00-.2.1 40.6 40.6 0 00-1.8 3.7 54.1 54.1 0 00-16.2 0A37.8 37.8 0 0025.6 1a.2.2 0 00-.2-.1A58.4 58.4 0 0010.9 4.9a.2.2 0 00-.1.1C1.6 18.7-.9 32 .3 45.1a.2.2 0 00.1.2 58.8 58.8 0 0017.7 8.9.2.2 0 00.2-.1 42 42 0 003.6-5.9.2.2 0 00-.1-.3 38.7 38.7 0 01-5.5-2.6.2.2 0 010-.3l1.1-.9a.2.2 0 01.2 0c11.6 5.3 24.1 5.3 35.5 0a.2.2 0 01.2 0l1.1.9a.2.2 0 010 .3 36.1 36.1 0 01-5.5 2.6.2.2 0 00-.1.3 47.1 47.1 0 003.6 5.9.2.2 0 00.2.1 58.6 58.6 0 0017.7-8.9.2.2 0 00.1-.2c1.5-15.3-2.5-28.5-10.6-40.3a.2.2 0 00-.1-.1zM23.7 37.3c-3.5 0-6.4-3.2-6.4-7.1s2.8-7.1 6.4-7.1c3.6 0 6.5 3.2 6.4 7.1 0 3.9-2.8 7.1-6.4 7.1zm23.6 0c-3.5 0-6.4-3.2-6.4-7.1s2.8-7.1 6.4-7.1c3.6 0 6.5 3.2 6.4 7.1 0 3.9-2.8 7.1-6.4 7.1z"/></svg>
+        Discord
+      </button>
+    </div>
+    <div class="auth-or">OR</div>
+    <div class="auth-field">
+      <div class="auth-field-hdr"><label>اسم العرض</label></div>
+      <input class="auth-input" type="text" placeholder="اسمك في اللعبة" id="regName"/>
+    </div>
+    <div class="auth-field">
+      <div class="auth-field-hdr"><label>البريد الإلكتروني</label></div>
+      <input class="auth-input" type="email" placeholder="your@email.com" id="regEmail"/>
+    </div>
+    <div class="auth-field">
+      <div class="auth-field-hdr"><label>كلمة المرور</label></div>
+      <input class="auth-input" type="password" placeholder="6 أحرف على الأقل" id="regPass"/>
+    </div>
+    <button class="auth-submit" onclick="doRegister()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+      إنشاء حساب
+    </button>
+    <div class="auth-switch">لديك حساب بالفعل؟ <a onclick="switchModal('register','login')">سجل الدخول</a></div>
+  </div>
+</div>
+
+<!-- ══ FORM MODAL ══ -->
+<div class="form-modal-overlay" id="formModal">
+  <div class="form-box">
+    <button class="fm-close" onclick="closeFormModal()">✕</button>
+    <div class="fm-title" id="fmTitle">إضافة</div>
+    <div id="fmBody"></div>
+    <div class="fm-btns">
+      <button class="btn-cancel" onclick="closeFormModal()">إلغاء</button>
+      <button class="btn-save" onclick="saveForm()">💾 حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONFIRM MODAL ══ -->
+<div class="confirm-modal" id="confirmModal">
+  <div class="confirm-box">
+    <h3>تأكيد الحذف</h3>
+    <p>هل أنت متأكد من حذف هذا العنصر؟ لا يمكن التراجع عن هذا الإجراء.</p>
+    <div class="confirm-btns">
+      <button class="btn-cancel" onclick="closeConfirm()">إلغاء</button>
+      <button class="btn-del" style="padding:.55rem 1.2rem;font-size:.84rem;border-radius:8px" onclick="confirmDelete()">حذف</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TOAST ══ -->
+<div class="toast" id="toast">
+  <span id="toastIcon">✅</span>
+  <span id="toastMsg">تم بنجاح</span>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// DATA STORE
+// ═══════════════════════════════════════════════════════════════
+let DB = {
+  currentUser: null,
+  users: [
+    {id:1,name:'Admin',email:'admin@ts.gg',pass:'admin123',role:'owner',perms:['all'],status:'active',via:'manual'}
+  ],
+  stats: {
+    vals:['+300K','2,500+','+6','#1','500+'],
+    heroPlayers:'300,000'
+  },
+  events: [
+    {id:1,title:'الحرب الأخيرة',cat:'war',date:'Feb 10, 2026',views:'38.4M',streams:'919',desc:'أكبر صراع في تاريخ TS.',img:'',live:true},
+    {id:2,title:'حدث فورملا يوم التأسيس',cat:'event',date:'Feb 23, 2026',views:'18.7M',streams:'280',desc:'حدث فورملا يوم التأسيس.',img:'',live:false},
+    {id:3,title:'حدث جزيرة الرسامين',cat:'heist',date:'Feb 22, 2025',views:'15M',streams:'180',desc:'حدث لم يسبق له مثيل.',img:'',live:false},
+    {id:4,title:'حرب العصابات: الشمال ضد الجنوب',cat:'war',date:'Feb 1, 2026',views:'25M',streams:'400',desc:'حرب عصابات واسعة النطاق.',img:'',live:false}
+  ],
+  creators: [
+    {id:1,name:'DRAK0OLA',plat:'kick',type:'featured',color:'#1c0f00,#4a2500',icon:'🎮'},
+    {id:2,name:'ABUSWE7L',plat:'kick',type:'featured',color:'#001020,#002a55',icon:'🎯'},
+    {id:3,name:'Jaser',plat:'kick',type:'featured',color:'#001510,#003020',icon:'🕹️'},
+    {id:4,name:'SHoNgxBoNg',plat:'kick',type:'featured',color:'#100020,#2a0050',icon:'🎲'}
+  ],
+  streams: [
+    {id:1,title:'🔥 TS | C.I.A - Colonel Eziar Qab!',user:'azeez',viewers:'628',lang:'ar',game:'GTA V',live:true},
+    {id:2,title:'TS !IWL | #StayOne | بداية مهمات الرو...',user:'xeid',viewers:'1,923',lang:'ar',game:'GTA V',live:true}
+  ],
+  team: [
+    {id:1,initials:'PO',name:'POWR JASER',real:'Jaser ALMUTAIRI',role:'Owner & MD',group:'owners',socs:['k','x']},
+    {id:2,initials:'DR',name:'DRAK0OLA',real:'Abdullah Almuhanna',role:'Owner & Founder',group:'owners',socs:['k','x']},
+    {id:3,initials:'SO',name:'SOPFIX',real:'Saad Alasiri',role:'Owner & Founder',group:'owners',socs:['k','yt','x']},
+    {id:4,initials:'NQ',name:'NQ',real:'',role:'المؤسس',group:'founders',socs:['k']},
+    {id:5,initials:'CA',name:'CA',real:'',role:'المؤسس',group:'founders',socs:['k']},
+    {id:6,initials:'BA',name:'BADER',real:'',role:'المؤسس',group:'founders',socs:['k']},
+    {id:7,initials:'OS',name:'OSAMA',real:'',role:'المؤسس',group:'founders',socs:['k']}
+  ],
+  jobs: []
+};
+
+let deleteTarget = {type:'',id:0};
+let editTarget   = {type:'',id:0};
+let formType = '';
+
+// ═══════════════════════════════════════════════════════════════
+// PAGE ROUTING
+// ═══════════════════════════════════════════════════════════════
+function showPage(p){
+  document.getElementById('homePage').style.display = p==='home'?'block':'none';
+  document.getElementById('adminPage').style.display = p==='admin'?'block':'none';
+  if(p==='admin'){
+    if(!DB.currentUser||!hasPerms(['all','admin','mod'])){showToast('ليس لديك صلاحية','error');return;}
+    refreshAllAdminTables();
+    updateDashCounts();
+  }
+  if(p==='home'){renderAll();setTimeout(initFU,100)}
+  closeUserMenu();
+}
+
+function scrollToSec(id){
+  showPage('home');
+  setTimeout(()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'})},100);
+}
+function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'})}
+
+// ═══════════════════════════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════════════════════════
+function openModal(t){document.getElementById(t+'Modal').classList.add('show')}
+function closeModal(t){document.getElementById(t+'Modal').classList.remove('show')}
+function switchModal(from,to){closeModal(from);setTimeout(()=>openModal(to),150)}
+function showForgot(){showToast('تحقق من بريدك الإلكتروني','success')}
+
+function doLogin(){
+  const email=document.getElementById('loginEmail').value.trim();
+  const pass=document.getElementById('loginPass').value.trim();
+  if(!email||!pass){showToast('الرجاء إدخال جميع البيانات','error');return;}
+  const u=DB.users.find(u=>u.email===email&&u.pass===pass);
+  if(!u){showToast('البريد الإلكتروني أو كلمة المرور غير صحيحة','error');return;}
+  loginUser(u);closeModal('login');
+}
+
+function doRegister(){
+  const name=document.getElementById('regName').value.trim();
+  const email=document.getElementById('regEmail').value.trim();
+  const pass=document.getElementById('regPass').value.trim();
+  if(!name||!email||!pass){showToast('الرجاء إدخال جميع البيانات','error');return;}
+  if(pass.length<6){showToast('كلمة المرور يجب أن تكون 6 أحرف على الأقل','error');return;}
+  if(DB.users.find(u=>u.email===email)){showToast('البريد الإلكتروني مستخدم بالفعل','error');return;}
+  const newUser={id:Date.now(),name,email,pass,role:'member',perms:[],status:'active',via:'manual'};
+  DB.users.push(newUser);
+  loginUser(newUser);closeModal('register');
+  showToast('تم إنشاء الحساب بنجاح! 🎉','success');
+}
+
+function socialLogin(prov){
+  const u=DB.users.find(u=>u.role==='owner')||{id:Date.now(),name:'مستخدم '+prov,email:prov.toLowerCase()+'@ts.gg',role:'member',perms:[],status:'active',via:prov};
+  loginUser(u);
+  closeModal('login');closeModal('register');
+  showToast('تم تسجيل الدخول عبر '+prov,'success');
+}
+
+function loginUser(u){
+  DB.currentUser=u;
+  document.getElementById('navAuth').style.display='none';
+  document.getElementById('navUser').style.display='block';
+  document.getElementById('navUserName').textContent=u.name;
+  document.getElementById('navUserAv').textContent=u.name[0].toUpperCase();
+  document.getElementById('storeBtn').style.display='none';
+  const adminBtn=document.getElementById('adminBtn');
+  if(adminBtn)adminBtn.style.display=hasPerms(['all','admin','mod'])?'flex':'none';
+}
+
+function logout(){
+  DB.currentUser=null;
+  document.getElementById('navAuth').style.display='block';
+  document.getElementById('navUser').style.display='none';
+  document.getElementById('storeBtn').style.display='flex';
+  closeUserMenu();showPage('home');
+  showToast('تم تسجيل الخروج','success');
+}
+
+function toggleUserMenu(){
+  const d=document.getElementById('userDropdown');
+  d.style.display=d.style.display==='none'?'block':'none';
+}
+function closeUserMenu(){const d=document.getElementById('userDropdown');if(d)d.style.display='none'}
+document.addEventListener('click',e=>{if(!e.target.closest('#navUser'))closeUserMenu()});
+
+function hasPerms(list){
+  if(!DB.currentUser)return false;
+  if(DB.currentUser.perms.includes('all')||DB.currentUser.role==='owner')return true;
+  return list.some(p=>DB.currentUser.perms.includes(p)||DB.currentUser.role===p);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER FRONTEND
+// ═══════════════════════════════════════════════════════════════
+function renderAll(){renderEvents();renderCreators();renderStreams();renderTeam();renderJobs();}
+
+function renderEvents(filter='all'){
+  const g=document.getElementById('eventsGrid');if(!g)return;
+  const items=filter==='all'?DB.events:DB.events.filter(e=>e.cat===filter);
+  g.innerHTML=items.map(e=>`
+    <div class="ev-card" data-cat="${e.cat}">
+      <div class="ev-img" style="background:linear-gradient(135deg,#0a1520,#162540)">
+        ${e.img?`<img src="${e.img}" alt=""/>`:''}
+        ${e.live?`<span class="ev-tag tag-g" style="right:auto;left:.6rem">LIVE</span>`:''}
+        <span class="ev-tag ${e.cat==='war'?'tag-r':'tag-b'}">${e.cat==='war'?'حرب':e.cat}</span>
+      </div>
+      <div class="ev-body">
+        <h3>${e.title}</h3>
+        <div class="ev-date">${e.date}</div>
+        <div class="ev-desc">${e.desc}</div>
+        <div class="ev-stats">
+          <div class="ev-st"><div class="n">${e.views}</div><div class="l">مشاهدات</div></div>
+          <div class="ev-st"><div class="n">${e.streams}</div><div class="l">بث</div></div>
+        </div>
+      </div>
+    </div>`).join('');
+  const pi=document.getElementById('evPage');if(pi)pi.textContent=`1 / ${Math.ceil(items.length/4)||1}`;
+}
+
+function renderCreators(){
+  const g=document.getElementById('creatorsGrid');if(!g)return;
+  g.innerHTML=DB.creators.map(c=>`
+    <div class="cr-card">
+      <div class="cr-ban" style="background:linear-gradient(135deg,${c.color})">${c.icon}</div>
+      ${c.type==='featured'?'<div class="feat-b">FEATURED ⭐</div>':''}
+      <div class="cr-info">
+        <div>
+          <div class="cr-name">
+            <div style="display:flex;gap:.3rem">${c.plat==='kick'?'<div class="pi pi-k">K</div>':''}<div class="pi pi-yt">▶</div></div>
+            ${c.name}
+          </div>
+          <div class="cr-plat">${c.plat==='kick'?'Kick':'YouTube'}</div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderStreams(){
+  const g=document.getElementById('streamsGrid');if(!g)return;
+  const live=DB.streams.filter(s=>s.live);
+  document.getElementById('liveCount').textContent=live.length;
+  const tv=live.reduce((a,s)=>a+parseInt(s.viewers.replace(',','')||0),0);
+  document.getElementById('viewersCount').textContent=tv.toLocaleString();
+  g.innerHTML=DB.streams.filter(s=>s.live).map(s=>`
+    <div class="str-card">
+      <div class="str-thumb">
+        <span class="live-b">مباشر</span>
+        <span class="vc">👁 ${s.viewers}</span>
+        ▶
+      </div>
+      <div class="str-inf">
+        <div class="str-ttl">${s.title}</div>
+        <div class="str-usr">${s.user}</div>
+        <div class="str-meta"><span>🌐 ${s.lang}</span><span>${s.game} 🎮</span></div>
+      </div>
+    </div>`).join('');
+}
+
+function renderTeam(){
+  const g=document.getElementById('teamGroups');if(!g)return;
+  const groups={owners:{lbl:'👑 TS Owners',items:[]},founders:{lbl:'⭐ TS Founders',items:[]},staff:{lbl:'🛡 TS Staff',items:[]}};
+  DB.team.forEach(m=>{if(groups[m.group])groups[m.group].items.push(m)});
+  g.innerHTML=Object.entries(groups).filter(([,v])=>v.items.length>0).map(([k,v],i)=>`
+    ${i>0?'<hr class="t-div"/>':''}
+    <div class="tg" style="max-width:1100px;margin:0 auto ${i<2?'2.8rem':'0'}">
+      <div class="tg-lbl">${v.lbl}</div>
+      <div class="tm-row">
+        ${v.items.map(m=>`
+          <div class="mem">
+            <div class="mem-av">${m.initials}</div>
+            <div class="mem-name">${m.name}</div>
+            ${m.real?`<div class="mem-real">${m.real}</div>`:''}
+            <div class="mem-role">${m.role}</div>
+            <div class="mem-socs">
+              ${(m.socs||[]).map(s=>s==='k'?'<div class="msoc msoc-k">K</div>':s==='x'?'<div class="msoc msoc-x">𝕏</div>':'<div class="msoc msoc-yt">▶</div>').join('')}
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function renderJobs(){
+  const cnt=document.getElementById('jobsCount');
+  const lst=document.getElementById('jobsList');
+  if(!cnt||!lst)return;
+  cnt.textContent=`${DB.jobs.length} مناصب`;
+  lst.innerHTML=DB.jobs.length===0
+    ?'<div class="no-jobs"><div class="nj-ico">💼</div><h3>لا توجد مناصب متاحة</h3><p>تابعنا على وسائل التواصل للإعلانات.</p></div>'
+    :DB.jobs.map(j=>`
+      <div style="background:var(--card);border:1px solid var(--border2);border-radius:10px;padding:1.1rem 1.3rem;margin-bottom:.7rem;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-weight:700;color:#fff;margin-bottom:.2rem">${j.title}</div>
+          <div style="font-size:.78rem;color:var(--muted)">${j.dept} · ${j.type}</div>
+        </div>
+        <button class="btn-prim" style="padding:.4rem .9rem;font-size:.8rem">تقدم الآن</button>
+      </div>`).join('');
+}
+
+function filterEv(btn,cat){
+  document.querySelectorAll('.ftab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderEvents(cat);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ADMIN PANELS
+// ═══════════════════════════════════════════════════════════════
+function showAdminPanel(p){
+  document.querySelectorAll('.admin-panel').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.sidebar-lnk').forEach(el=>el.classList.remove('active'));
+  document.getElementById('panel-'+p).classList.add('active');
+  event.currentTarget.classList.add('active');
+  refreshPanel(p);
+}
+
+function refreshAllAdminTables(){
+  ['events','creators','streams','jobs','team','users'].forEach(refreshPanel);
+}
+
+function updateDashCounts(){
+  document.getElementById('adm-ev-cnt').textContent=DB.events.length;
+  document.getElementById('adm-cr-cnt').textContent=DB.creators.length;
+  document.getElementById('adm-str-cnt').textContent=DB.streams.length;
+  document.getElementById('adm-tm-cnt').textContent=DB.team.length;
+  document.getElementById('adm-jb-cnt').textContent=DB.jobs.length;
+  document.getElementById('adm-usr-cnt').textContent=DB.users.length;
+}
+
+function refreshPanel(p){
+  if(p==='events'){
+    document.getElementById('ev-count').textContent=DB.events.length;
+    document.getElementById('eventsTableBody').innerHTML=DB.events.map(e=>`
+      <tr>
+        <td>${e.title}</td>
+        <td><span class="badge ${e.cat==='war'?'badge-red':'badge-blue'}">${e.cat}</span></td>
+        <td>${e.date}</td>
+        <td>${e.views}</td>
+        <td>${e.live?'<span class="badge badge-green">مباشر</span>':'<span class="badge">منتهي</span>'}</td>
+        <td><div class="tbl-actions"><button class="btn-edit" onclick="editItem('event',${e.id})">تعديل</button><button class="btn-del" onclick="askDelete('event',${e.id})">حذف</button></div></td>
+      </tr>`).join('');
+  }
+  if(p==='creators'){
+    document.getElementById('cr-count').textContent=DB.creators.length;
+    document.getElementById('creatorsTableBody').innerHTML=DB.creators.map(c=>`
+      <tr>
+        <td>${c.name}</td>
+        <td><span class="badge badge-green">${c.plat}</span></td>
+        <td><span class="badge badge-blue">${c.type}</span></td>
+        <td><div class="tbl-actions"><button class="btn-edit" onclick="editItem('creator',${c.id})">تعديل</button><button class="btn-del" onclick="askDelete('creator',${c.id})">حذف</button></div></td>
+      </tr>`).join('');
+  }
+  if(p==='streams'){
+    document.getElementById('str-count').textContent=DB.streams.length;
+    document.getElementById('streamsTableBody').innerHTML=DB.streams.map(s=>`
+      <tr>
+        <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.title}</td>
+        <td>${s.user}</td>
+        <td>${s.viewers}</td>
+        <td>${s.live?'<span class="badge badge-green">مباشر</span>':'<span class="badge">غير مباشر</span>'}</td>
+        <td><div class="tbl-actions"><button class="btn-edit" onclick="editItem('stream',${s.id})">تعديل</button><button class="btn-del" onclick="askDelete('stream',${s.id})">حذف</button></div></td>
+      </tr>`).join('');
+  }
+  if(p==='jobs'){
+    document.getElementById('jb-count').textContent=DB.jobs.length;
+    document.getElementById('jobsTableBody').innerHTML=DB.jobs.length?DB.jobs.map(j=>`
+      <tr>
+        <td>${j.title}</td>
+        <td>${j.dept}</td>
+        <td>${j.type}</td>
+        <td><div class="tbl-actions"><button class="btn-edit" onclick="editItem('job',${j.id})">تعديل</button><button class="btn-del" onclick="askDelete('job',${j.id})">حذف</button></div></td>
+      </tr>`).join(''):'<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:2rem">لا توجد وظائف</td></tr>';
+  }
+  if(p==='team'){
+    document.getElementById('tm-count').textContent=DB.team.length;
+    document.getElementById('teamTableBody').innerHTML=DB.team.map(m=>`
+      <tr>
+        <td><div style="display:flex;align-items:center;gap:.6rem"><div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#162540,#253d5f);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:900">${m.initials}</div>${m.name}</div></td>
+        <td style="color:var(--muted)">${m.real||'—'}</td>
+        <td><span class="badge badge-blue">${m.group==='owners'?'Owners':m.group==='founders'?'Founders':'Staff'}</span></td>
+        <td style="color:var(--accent)">${m.role}</td>
+        <td><div class="tbl-actions"><button class="btn-edit" onclick="editItem('member',${m.id})">تعديل</button><button class="btn-del" onclick="askDelete('member',${m.id})">حذف</button></div></td>
+      </tr>`).join('');
+  }
+  if(p==='users'){
+    document.getElementById('usr-count').textContent=DB.users.length;
+    document.getElementById('usersTableBody').innerHTML=DB.users.map(u=>`
+      <tr>
+        <td><div style="display:flex;align-items:center;gap:.6rem"><div style="width:26px;height:26px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:900;color:#fff">${u.name[0]}</div>${u.name}</div></td>
+        <td style="color:var(--muted)">${u.email}</td>
+        <td><span class="role-badge ${u.role==='owner'?'rb-owner':u.role==='admin'?'rb-admin':u.role==='mod'?'rb-mod':'rb-member'}">${u.role==='owner'?'Owner':u.role==='admin'?'Admin':u.role==='mod'?'Mod':'Member'}</span></td>
+        <td><span class="badge ${u.status==='active'?'badge-green':'badge-red'}">${u.status==='active'?'نشط':'موقوف'}</span></td>
+        <td><div class="tbl-actions"><button class="btn-edit" onclick="editItem('user',${u.id})">صلاحيات</button><button class="btn-del" onclick="askDelete('user',${u.id})" ${u.id===1?'disabled style="opacity:.4"':''}>حذف</button></div></td>
+      </tr>`).join('');
+  }
+  updateDashCounts();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// STATS SAVE
+// ═══════════════════════════════════════════════════════════════
+function saveStats(){
+  for(let i=0;i<5;i++){
+    const v=document.getElementById('se'+i).value.trim();
+    if(v)DB.stats.vals[i]=v;
+  }
+  const hp=document.getElementById('se5').value.trim();
+  if(hp)DB.stats.heroPlayers=hp;
+  for(let i=0;i<5;i++){const el=document.getElementById('st'+i);if(el)el.textContent=DB.stats.vals[i];}
+  const hpe=document.getElementById('heroPlayers');if(hpe)hpe.textContent=DB.stats.heroPlayers;
+  showToast('تم حفظ الإحصائيات ✅','success');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// FORM MODAL
+// ═══════════════════════════════════════════════════════════════
+function openFormModal(type,data){
+  formType=type;editTarget={type,id:data?data.id:0};
+  const t={event:'حدث',creator:'صانع محتوى',stream:'بث مباشر',job:'وظيفة',member:'عضو فريق',user:'صلاحيات مستخدم'}[type];
+  document.getElementById('fmTitle').textContent=(data?'تعديل ':'إضافة ')+t;
+  document.getElementById('fmBody').innerHTML=getFormHTML(type,data);
+  document.getElementById('formModal').classList.add('show');
+}
+function closeFormModal(){document.getElementById('formModal').classList.remove('show')}
+
+function getFormHTML(type,d){
+  if(type==='event')return`
+    <div class="fm-field"><label>عنوان الحدث</label><input class="fm-input" id="f_title" value="${d?d.title:''}"/></div>
+    <div class="fm-field"><label>التصنيف</label><select class="fm-select" id="f_cat"><option value="event" ${d&&d.cat==='event'?'selected':''}>Event</option><option value="war" ${d&&d.cat==='war'?'selected':''}>War</option><option value="racing" ${d&&d.cat==='racing'?'selected':''}>Racing</option><option value="heist" ${d&&d.cat==='heist'?'selected':''}>Heist</option><option value="rivalry" ${d&&d.cat==='rivalry'?'selected':''}>Rivalry</option></select></div>
+    <div class="fm-field"><label>التاريخ</label><input class="fm-input" id="f_date" value="${d?d.date:''}"/></div>
+    <div class="fm-field"><label>المشاهدات</label><input class="fm-input" id="f_views" value="${d?d.views:'0'}"/></div>
+    <div class="fm-field"><label>عدد البثوث</label><input class="fm-input" id="f_streams" value="${d?d.streams:'0'}"/></div>
+    <div class="fm-field"><label>الوصف</label><textarea class="fm-input" id="f_desc" rows="2">${d?d.desc:''}</textarea></div>
+    <div class="fm-field"><label>رابط الصورة (اختياري)</label><input class="fm-input" id="f_img" value="${d?d.img:''}"/></div>
+    <div class="fm-field"><label style="display:flex;align-items:center;gap:.5rem;cursor:pointer"><input type="checkbox" id="f_live" ${d&&d.live?'checked':''}/>مباشر الآن</label></div>`;
+
+  if(type==='creator')return`
+    <div class="fm-field"><label>الاسم</label><input class="fm-input" id="f_name" value="${d?d.name:''}"/></div>
+    <div class="fm-field"><label>المنصة</label><select class="fm-select" id="f_plat"><option value="kick" ${d&&d.plat==='kick'?'selected':''}>Kick</option><option value="youtube" ${d&&d.plat==='youtube'?'selected':''}>YouTube</option></select></div>
+    <div class="fm-field"><label>النوع</label><select class="fm-select" id="f_type"><option value="featured" ${d&&d.type==='featured'?'selected':''}>مميز</option><option value="regular" ${d&&d.type==='regular'?'selected':''}>عادي</option></select></div>
+    <div class="fm-field"><label>أيقونة (emoji)</label><input class="fm-input" id="f_icon" value="${d?d.icon:'🎮'}"/></div>`;
+
+  if(type==='stream')return`
+    <div class="fm-field"><label>عنوان البث</label><input class="fm-input" id="f_title" value="${d?d.title:''}"/></div>
+    <div class="fm-field"><label>اسم الستريمر</label><input class="fm-input" id="f_user" value="${d?d.user:''}"/></div>
+    <div class="fm-field"><label>المشاهدون</label><input class="fm-input" id="f_viewers" value="${d?d.viewers:'0'}"/></div>
+    <div class="fm-field"><label>اللغة</label><input class="fm-input" id="f_lang" value="${d?d.lang:'ar'}"/></div>
+    <div class="fm-field"><label>اللعبة</label><input class="fm-input" id="f_game" value="${d?d.game:'GTA V'}"/></div>
+    <div class="fm-field"><label style="display:flex;align-items:center;gap:.5rem;cursor:pointer"><input type="checkbox" id="f_live" ${!d||d.live?'checked':''}/>مباشر الآن</label></div>`;
+
+  if(type==='job')return`
+    <div class="fm-field"><label>اسم الوظيفة</label><input class="fm-input" id="f_title" value="${d?d.title:''}"/></div>
+    <div class="fm-field"><label>القسم</label><input class="fm-input" id="f_dept" value="${d?d.dept:''}"/></div>
+    <div class="fm-field"><label>نوع الوظيفة</label><select class="fm-select" id="f_type"><option value="دوام كامل" ${d&&d.type==='دوام كامل'?'selected':''}>دوام كامل</option><option value="دوام جزئي" ${d&&d.type==='دوام جزئي'?'selected':''}>دوام جزئي</option><option value="تطوع" ${d&&d.type==='تطوع'?'selected':''}>تطوع</option></select></div>
+    <div class="fm-field"><label>الوصف</label><textarea class="fm-input" id="f_desc" rows="2">${d?d.desc:''}</textarea></div>`;
+
+  if(type==='member')return`
+    <div class="fm-field"><label>الاسم</label><input class="fm-input" id="f_name" value="${d?d.name:''}"/></div>
+    <div class="fm-field"><label>الاختصار (مثل: PO)</label><input class="fm-input" id="f_initials" value="${d?d.initials:''}"/></div>
+    <div class="fm-field"><label>الاسم الحقيقي</label><input class="fm-input" id="f_real" value="${d?d.real:''}"/></div>
+    <div class="fm-field"><label>المنصب</label><input class="fm-input" id="f_role" value="${d?d.role:''}"/></div>
+    <div class="fm-field"><label>المجموعة</label><select class="fm-select" id="f_group"><option value="owners" ${d&&d.group==='owners'?'selected':''}>Owners</option><option value="founders" ${d&&d.group==='founders'?'selected':''}>Founders</option><option value="staff" ${d&&d.group==='staff'?'selected':''}>Staff</option></select></div>`;
+
+  if(type==='user'){
+    const u=d;
+    return`
+    <div style="margin-bottom:1rem;padding:.8rem;background:rgba(16,127,225,.08);border:1px solid rgba(16,127,225,.2);border-radius:8px;font-size:.83rem">
+      <strong style="color:#fff">${u.name}</strong> · <span style="color:var(--muted)">${u.email}</span>
+    </div>
+    <div class="fm-field"><label>الصلاحية</label>
+      <select class="fm-select" id="f_role">
+        <option value="owner" ${u.role==='owner'?'selected':''}>Owner</option>
+        <option value="admin" ${u.role==='admin'?'selected':''}>Admin</option>
+        <option value="mod" ${u.role==='mod'?'selected':''}>Mod</option>
+        <option value="member" ${u.role==='member'?'selected':''}>Member</option>
+      </select>
+    </div>
+    <div class="fm-field"><label>الحالة</label>
+      <select class="fm-select" id="f_status">
+        <option value="active" ${u.status==='active'?'selected':''}>نشط</option>
+        <option value="banned" ${u.status==='banned'?'selected':''}>موقوف</option>
+      </select>
+    </div>
+    <div class="fm-field"><label>الصلاحيات التفصيلية</label>
+      <div class="perm-grid">
+        ${['admin','mod','events','creators','streams','team','jobs','users'].map(p=>`
+          <div class="perm-item ${u.perms.includes(p)||u.perms.includes('all')?'checked':''}" onclick="togglePerm(this,'${p}')">
+            <input type="checkbox" id="perm_${p}" ${u.perms.includes(p)||u.perms.includes('all')?'checked':''} onchange="this.closest('.perm-item').classList.toggle('checked',this.checked)"/>
+            <label for="perm_${p}">${{admin:'مدير',mod:'مشرف',events:'الأحداث',creators:'الصناع',streams:'البثوث',team:'الفريق',jobs:'الوظائف',users:'المستخدمون'}[p]}</label>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  }
+}
+
+function togglePerm(el,p){
+  const cb=el.querySelector('input');cb.checked=!cb.checked;el.classList.toggle('checked',cb.checked);
+}
+
+function editItem(type,id){
+  let data;
+  if(type==='event')data=DB.events.find(e=>e.id===id);
+  else if(type==='creator')data=DB.creators.find(c=>c.id===id);
+  else if(type==='stream')data=DB.streams.find(s=>s.id===id);
+  else if(type==='job')data=DB.jobs.find(j=>j.id===id);
+  else if(type==='member')data=DB.team.find(m=>m.id===id);
+  else if(type==='user')data=DB.users.find(u=>u.id===id);
+  if(data)openFormModal(type,data);
+}
+
+function saveForm(){
+  const type=formType;const isEdit=editTarget.id>0;
+  try{
+    if(type==='event'){
+      const obj={
+        id:isEdit?editTarget.id:Date.now(),
+        title:document.getElementById('f_title').value.trim(),
+        cat:document.getElementById('f_cat').value,
+        date:document.getElementById('f_date').value.trim(),
+        views:document.getElementById('f_views').value.trim(),
+        streams:document.getElementById('f_streams').value.trim(),
+        desc:document.getElementById('f_desc').value.trim(),
+        img:document.getElementById('f_img').value.trim(),
+        live:document.getElementById('f_live').checked
+      };
+      if(!obj.title){showToast('أدخل عنوان الحدث','error');return;}
+      if(isEdit)DB.events=DB.events.map(e=>e.id===editTarget.id?obj:e);else DB.events.push(obj);
+    }
+    else if(type==='creator'){
+      const obj={id:isEdit?editTarget.id:Date.now(),name:document.getElementById('f_name').value.trim(),plat:document.getElementById('f_plat').value,type:document.getElementById('f_type').value,icon:document.getElementById('f_icon').value.trim()||'🎮',color:'#080a0e,#101520'};
+      if(!obj.name){showToast('أدخل اسم الصانع','error');return;}
+      if(isEdit)DB.creators=DB.creators.map(c=>c.id===editTarget.id?obj:c);else DB.creators.push(obj);
+    }
+    else if(type==='stream'){
+      const obj={id:isEdit?editTarget.id:Date.now(),title:document.getElementById('f_title').value.trim(),user:document.getElementById('f_user').value.trim(),viewers:document.getElementById('f_viewers').value.trim(),lang:document.getElementById('f_lang').value.trim(),game:document.getElementById('f_game').value.trim(),live:document.getElementById('f_live').checked};
+      if(!obj.title){showToast('أدخل عنوان البث','error');return;}
+      if(isEdit)DB.streams=DB.streams.map(s=>s.id===editTarget.id?obj:s);else DB.streams.push(obj);
+    }
+    else if(type==='job'){
+      const obj={id:isEdit?editTarget.id:Date.now(),title:document.getElementById('f_title').value.trim(),dept:document.getElementById('f_dept').value.trim(),type:document.getElementById('f_type').value,desc:document.getElementById('f_desc').value.trim()};
+      if(!obj.title){showToast('أدخل اسم الوظيفة','error');return;}
+      if(isEdit)DB.jobs=DB.jobs.map(j=>j.id===editTarget.id?obj:j);else DB.jobs.push(obj);
+    }
+    else if(type==='member'){
+      const obj={id:isEdit?editTarget.id:Date.now(),name:document.getElementById('f_name').value.trim(),initials:document.getElementById('f_initials').value.trim(),real:document.getElementById('f_real').value.trim(),role:document.getElementById('f_role').value.trim(),group:document.getElementById('f_group').value,socs:['k']};
+      if(!obj.name){showToast('أدخل اسم العضو','error');return;}
+      if(isEdit)DB.team=DB.team.map(m=>m.id===editTarget.id?obj:m);else DB.team.push(obj);
+    }
+    else if(type==='user'){
+      const uid=editTarget.id;
+      const role=document.getElementById('f_role').value;
+      const status=document.getElementById('f_status').value;
+      const perms=Array.from(document.querySelectorAll('[id^="perm_"]')).filter(cb=>cb.checked).map(cb=>cb.id.replace('perm_',''));
+      DB.users=DB.users.map(u=>u.id===uid?{...u,role,status,perms}:u);
+    }
+    closeFormModal();
+    refreshPanel(type==='member'?'team':type==='user'?'users':type+'s');
+    renderAll();
+    showToast(isEdit?'تم التعديل بنجاح ✅':'تم الإضافة بنجاح ✅','success');
+  }catch(e){showToast('حدث خطأ أثناء الحفظ','error')}
+}
+
+// ═══════════════════════════════════════════════════════════════
+// DELETE
+// ═══════════════════════════════════════════════════════════════
+function askDelete(type,id){deleteTarget={type,id};document.getElementById('confirmModal').classList.add('show')}
+function closeConfirm(){document.getElementById('confirmModal').classList.remove('show')}
+function confirmDelete(){
+  const {type,id}=deleteTarget;
+  if(type==='event')DB.events=DB.events.filter(e=>e.id!==id);
+  else if(type==='creator')DB.creators=DB.creators.filter(c=>c.id!==id);
+  else if(type==='stream')DB.streams=DB.streams.filter(s=>s.id!==id);
+  else if(type==='job')DB.jobs=DB.jobs.filter(j=>j.id!==id);
+  else if(type==='member')DB.team=DB.team.filter(m=>m.id!==id);
+  else if(type==='user'){if(id===1){showToast('لا يمكن حذف حساب المدير الرئيسي','error');closeConfirm();return;}DB.users=DB.users.filter(u=>u.id!==id);}
+  closeConfirm();
+  refreshPanel(type==='member'?'team':type==='user'?'users':type+'s');
+  renderAll();
+  showToast('تم الحذف بنجاح','success');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// FAQ
+// ═══════════════════════════════════════════════════════════════
+function tglFaq(el){
+  const was=el.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!was)el.classList.add('open');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════════════════════
+function showToast(msg,type='success'){
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  document.getElementById('toastIcon').textContent=type==='success'?'✅':'❌';
+  t.className='toast show '+(type==='success'?'success':'error');
+  setTimeout(()=>t.className='toast',2800);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// FADE UP OBSERVER
+// ═══════════════════════════════════════════════════════════════
+function initFU(){
+  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{
+    if(e.isIntersecting)e.target.classList.add('vis');
+  }),{threshold:.1});
+  document.querySelectorAll('.fu').forEach(el=>obs.observe(el));
+}
+
+// ═══════════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════════
+renderAll();
+setTimeout(initFU,200);
+</script>
+</body>
+</html>
+
